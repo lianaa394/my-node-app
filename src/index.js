@@ -20,6 +20,19 @@ app.get('/health', async(req, res) => {
         })
     }
 });
+app.get('/' , async(req, res) => {
+    try{
+        res.status(200).json({
+            status: 'apress liana',
+            db: 'connected'
+        })
+    }catch(err){
+        res.status(500).json({
+            status: 'error',
+            message: err.message
+        })
+    }
+})
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
